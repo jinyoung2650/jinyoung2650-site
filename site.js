@@ -8,7 +8,14 @@
     burger.setAttribute('aria-label', open?'메뉴 닫기':'메뉴 열기');
   });
 
+  /* 기간이 끝난 공지는 스스로 빠진다 */
+  [].forEach.call(document.querySelectorAll('.slide[data-until]'), function(n){
+    if(Date.now()>=Date.parse(n.getAttribute('data-until'))) n.parentNode.removeChild(n);
+  });
   var slides=[].slice.call(document.querySelectorAll('.slide'));
+  if(slides.length && !document.querySelector('.slide.on')) slides[0].classList.add('on');
+  var ctl=document.querySelector('.hero-ctl');
+  if(ctl && slides.length<2) ctl.hidden=true;
   if(slides.length>1){
     var i=0, count=document.getElementById('count'), timer;
     var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -18,7 +25,7 @@
       slides[i].classList.add('on');
       count.textContent=(i+1)+' / '+slides.length;
     }
-    function auto(){ clearInterval(timer); if(!still) timer=setInterval(function(){show(i+1);}, 6000); }
+    function auto(){ clearInterval(timer); if(!still) timer=setInterval(function(){show(i+1);}, 9000); }
     document.getElementById('prev').addEventListener('click', function(){show(i-1);auto();});
     document.getElementById('next').addEventListener('click', function(){show(i+1);auto();});
     auto();
